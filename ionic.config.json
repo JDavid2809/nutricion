@@ -1,5 +1,7 @@
 {
   "name": "nutricion",
-  "integrations": {},
+  "integrations": {
+    "capacitor": {}
+  },
   "type": "react-vite"
 }

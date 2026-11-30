@@ -1,0 +1,54 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@source not '../../ios';
+@source not '../../android';
+
+@custom-variant dark (&:where(.dark, .dark *, .ion-palette-dark, .ion-palette-dark *));
+@custom-variant ios (&:where(.plt-ios, .plt-ios *, .ios, .ios *));
+@custom-variant android (&:where(.plt-android, .plt-android *, .md, .md *));
+
+@theme {
+  --color-primary: var(--ion-color-primary);
+  --color-secondary: var(--ion-color-secondary);
+  --color-tertiary: var(--ion-color-tertiary);
+  --color-success: var(--ion-color-success);
+  --color-warning: var(--ion-color-warning);
+  --color-danger: var(--ion-color-danger);
+  --color-surface: var(--ion-background-color);
+  --color-on-surface: var(--ion-text-color);
+}
+
+@utility pt-safe {
+  padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+}
+
+@utility pb-safe {
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+@utility pl-safe {
+  padding-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+
+@utility pr-safe {
+  padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+}
+
+@utility px-safe {
+  padding-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+}
+
+@utility mb-safe {
+  margin-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+@utility bottom-safe {
+  bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+@utility tap-transparent {
+  -webkit-tap-highlight-color: transparent;
+}

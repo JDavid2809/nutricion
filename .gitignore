@@ -35,3 +35,13 @@ yarn-error.log*
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Capacitor generated & native build output
+ios/App/Pods/
+ios/App/App/public/
+android/app/src/main/assets/public/
+android/.gradle/
+android/app/build/
+android/build/
+*.jks
+*.keystore
