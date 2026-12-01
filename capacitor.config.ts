@@ -7,6 +7,7 @@ const config: CapacitorConfig = {
   appId: 'com.nutricion.app',
   appName: 'Nutricion',
   webDir: 'dist',
+  backgroundColor: '#007200',
   ...(devUrl && {
     server: {
       url: devUrl,
@@ -25,6 +26,8 @@ const config: CapacitorConfig = {
     },
     SystemBars: {
       insetsHandling: 'css',
+      style: 'DARK',
+      initialViewportFitValueHint: 'cover',
     },
   },
 };

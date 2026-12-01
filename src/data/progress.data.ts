@@ -1,0 +1,88 @@
+import type { PatientProgressSummary } from '../types/progress';
+
+export const PATIENT_PROGRESS_DATA: PatientProgressSummary[] = [
+  {
+    patientId: 'pat-1',
+    patientName: 'Sofía Ramírez Vega',
+    goalTitle: 'Recomposición corporal · -3.2 kg grasa',
+    startWeightKg: 64.6,
+    currentWeightKg: 61.4,
+    targetWeightKg: 60.0,
+    weightHistory: [
+      { weekLabel: 'S1', weightKg: 64.6 },
+      { weekLabel: 'S2', weightKg: 63.9 },
+      { weekLabel: 'S3', weightKg: 63.1 },
+      { weekLabel: 'S4', weightKg: 62.5 },
+      { weekLabel: 'S5', weightKg: 61.9 },
+      { weekLabel: 'S6', weightKg: 61.4 },
+    ],
+    metrics: [
+      {
+        id: 'm-1',
+        label: 'Adherencia calórica',
+        currentLabel: '1,820 kcal/día',
+        targetLabel: 'Meta 1,850 kcal',
+        progressPct: 92,
+        tone: 'lime',
+      },
+      {
+        id: 'm-2',
+        label: 'Aporte proteico diario',
+        currentLabel: '138 g promedio',
+        targetLabel: 'Meta 145 g',
+        progressPct: 95,
+        tone: 'primary',
+      },
+      {
+        id: 'm-3',
+        label: 'Hidratación',
+        currentLabel: '2.3 L',
+        targetLabel: 'Meta 2.5 L',
+        progressPct: 88,
+        tone: 'cyan',
+      },
+    ],
+  },
+  {
+    patientId: 'pat-2',
+    patientName: 'Carlos Mendoza Cruz',
+    goalTitle: 'Control glucémico · -5.0 kg',
+    startWeightKg: 88.2,
+    currentWeightKg: 84.6,
+    targetWeightKg: 81.0,
+    weightHistory: [
+      { weekLabel: 'S1', weightKg: 88.2 },
+      { weekLabel: 'S2', weightKg: 87.5 },
+      { weekLabel: 'S3', weightKg: 86.8 },
+      { weekLabel: 'S4', weightKg: 85.9 },
+      { weekLabel: 'S5', weightKg: 85.1 },
+      { weekLabel: 'S6', weightKg: 84.6 },
+    ],
+    metrics: [
+      {
+        id: 'm-4',
+        label: 'Adherencia al plan bajo IG',
+        currentLabel: '78% semanal',
+        targetLabel: 'Meta 85%',
+        progressPct: 78,
+        tone: 'primary',
+      },
+      {
+        id: 'm-5',
+        label: 'Fibra soluble diaria',
+        currentLabel: '29 g',
+        targetLabel: 'Meta 32 g',
+        progressPct: 90,
+        tone: 'lime',
+      },
+      {
+        id: 'm-6',
+        label: 'Caminata metabólica',
+        currentLabel: '4 de 5 días',
+        targetLabel: 'Meta 5 días',
+        progressPct: 80,
+        tone: 'cyan',
+      },
+    ],
+  },
+];

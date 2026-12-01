@@ -1,0 +1,40 @@
+import type { NutritionalAssessment } from '../types/assessment';
+
+export const INITIAL_ASSESSMENTS: NutritionalAssessment[] = [
+  {
+    id: 'ass-1',
+    patientName: 'Sofía Ramírez Vega',
+    date: '28 Nov 2026',
+    weightKg: 61.4,
+    heightCm: 164,
+    bodyFatPct: 22.5,
+    waistCm: 71,
+    muscleMassKg: 26.8,
+    targetCalories: 1850,
+    goal: 'Recomposición corporal',
+  },
+  {
+    id: 'ass-2',
+    patientName: 'Carlos Mendoza Cruz',
+    date: '25 Nov 2026',
+    weightKg: 84.6,
+    heightCm: 176,
+    bodyFatPct: 26.4,
+    waistCm: 96,
+    muscleMassKg: 34.2,
+    targetCalories: 2050,
+    goal: 'Control glucémico',
+  },
+  {
+    id: 'ass-3',
+    patientName: 'Valeria Ortiz Luna',
+    date: '29 Nov 2026',
+    weightKg: 57.2,
+    heightCm: 165,
+    bodyFatPct: 18.9,
+    waistCm: 66,
+    muscleMassKg: 25.4,
+    targetCalories: 2280,
+    goal: 'Rendimiento 10K',
+  },
+];

@@ -1,43 +1,51 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/* Sistema de diseño: Esmeralda Botánico (#007200 + #B85600 sobre blanco puro, sin verdes extra) */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+
+  --ion-default-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ion-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
   --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
 
-  /* Primary: Emerald */
-  --ion-color-primary: #10b981;
-  --ion-color-primary-rgb: 16, 185, 129;
+  /* Primario (único verde): Verde Botánico */
+  --ion-color-primary: #007200;
+  --ion-color-primary-rgb: 0, 114, 0;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #0ea372;
-  --ion-color-primary-tint: #28c08e;
+  --ion-color-primary-shade: #006000;
+  --ion-color-primary-tint: #1a801a;
 
-  /* Secondary: Teal */
-  --ion-color-secondary: #0d9488;
-  --ion-color-secondary-rgb: 13, 148, 136;
+  /* Secundario / Compañero: Ámbar Terracota Cálido */
+  --ion-color-secondary: #b85600;
+  --ion-color-secondary-rgb: 184, 86, 0;
   --ion-color-secondary-contrast: #ffffff;
   --ion-color-secondary-contrast-rgb: 255, 255, 255;
-  --ion-color-secondary-shade: #0b8278;
-  --ion-color-secondary-tint: #259f94;
-}
+  --ion-color-secondary-shade: #9e4900;
+  --ion-color-secondary-tint: #c76b1a;
 
-.ion-palette-dark {
-  --ion-color-primary: #34d399;
-  --ion-color-primary-rgb: 52, 211, 153;
-  --ion-color-primary-contrast: #052e16;
-  --ion-color-primary-contrast-rgb: 5, 46, 22;
-  --ion-color-primary-shade: #2eba87;
-  --ion-color-primary-tint: #48d7a3;
+  /* Terciario: Pizarra Grafito Neutro */
+  --ion-color-tertiary: #1e293b;
+  --ion-color-tertiary-rgb: 30, 41, 59;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #17202e;
+  --ion-color-tertiary-tint: #334155;
 
-  --ion-color-secondary: #2dd4bf;
-  --ion-color-secondary-rgb: 45, 212, 191;
-  --ion-color-secondary-contrast: #042f2e;
-  --ion-color-secondary-contrast-rgb: 4, 47, 46;
-  --ion-color-secondary-shade: #28bba8;
-  --ion-color-secondary-tint: #42d8c5;
+  --app-accent-lime: #1e293b;
+  --app-surface: #ffffff;
+  --app-border: #e7eaf0;
+  --app-text-muted: #64748b;
+
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-card-background: #ffffff;
+  --ion-toolbar-background: #007200;
+  --ion-item-background: #ffffff;
+  --ion-text-color: #18181b;
+  --ion-text-color-rgb: 24, 24, 27;
+  --ion-border-color: #e7eaf0;
 }

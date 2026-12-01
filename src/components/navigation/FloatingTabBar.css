@@ -1,0 +1,115 @@
+.floating-tab-shell {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + var(--sab, 0px));
+  z-index: 100;
+  width: calc(100% - 32px);
+  max-width: 400px;
+  height: 68px;
+  transform: translateX(-50%);
+  filter:
+    drop-shadow(0 14px 28px rgba(15, 23, 42, 0.11))
+    drop-shadow(0 2px 6px rgba(15, 23, 42, 0.05));
+  user-select: none;
+}
+
+.floating-tab-backdrop-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(231, 234, 240, 0.95);
+  pointer-events: none;
+}
+
+.floating-tab-backdrop-svg {
+  display: block;
+  will-change: transform;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-tab-orb {
+  position: absolute;
+  top: -19px;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #007200;
+  color: #ffffff;
+  box-shadow: 0 10px 22px -4px rgba(0, 114, 0, 0.34);
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-tab-orb-icon {
+  font-size: 21px;
+  color: #ffffff;
+  --ionicon-stroke-width: 36px;
+}
+
+.floating-tab-list {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  height: 100%;
+  padding: 0 16px;
+}
+
+.floating-tab-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #64748b;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 180ms ease,
+    transform 200ms ease;
+}
+
+.floating-tab-item:active {
+  transform: scale(0.92);
+}
+
+.floating-tab-item-icon {
+  font-size: 20px;
+  transition:
+    opacity 180ms ease,
+    transform 200ms ease;
+}
+
+.floating-tab-label {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #64748b;
+  transition:
+    opacity 180ms ease,
+    transform 200ms ease;
+}
+
+.floating-tab-item--active {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.floating-tab-item--active .floating-tab-item-icon,
+.floating-tab-item--active .floating-tab-label {
+  opacity: 0;
+  transform: translateY(6px);
+}

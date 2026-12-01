@@ -13,7 +13,7 @@ window.matchMedia =
   window.matchMedia ||
   function (query: string): MediaQueryList {
     return {
-      matches: false,
+      matches: query === '(prefers-reduced-motion: reduce)',
       media: query,
       onchange: null,
       addListener: () => undefined,

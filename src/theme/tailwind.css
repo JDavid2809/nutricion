@@ -1,23 +1,98 @@
-@layer theme, base, components, utilities;
+@layer theme, ionic, base, components, utilities;
+
+@import '@ionic/react/css/core.css' layer(ionic);
+@import '@ionic/react/css/normalize.css' layer(ionic);
+@import '@ionic/react/css/structure.css' layer(ionic);
+@import '@ionic/react/css/typography.css' layer(ionic);
+
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 @source not '../../ios';
 @source not '../../android';
 
-@custom-variant dark (&:where(.dark, .dark *, .ion-palette-dark, .ion-palette-dark *));
 @custom-variant ios (&:where(.plt-ios, .plt-ios *, .ios, .ios *));
 @custom-variant android (&:where(.plt-android, .plt-android *, .md, .md *));
 
 @theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
   --color-primary: var(--ion-color-primary);
   --color-secondary: var(--ion-color-secondary);
-  --color-tertiary: var(--ion-color-tertiary);
-  --color-success: var(--ion-color-success);
-  --color-warning: var(--ion-color-warning);
-  --color-danger: var(--ion-color-danger);
-  --color-surface: var(--ion-background-color);
-  --color-on-surface: var(--ion-text-color);
+  --color-lime-accent: var(--app-accent-lime);
+  --color-canvas: var(--ion-background-color);
+  --color-surface: var(--app-surface);
+  --color-well: #f5f6f8;
+  --color-hairline: #e7eaf0;
+  --color-border-subtle: var(--app-border);
+  --color-ink: var(--ion-text-color);
+  --color-ink-muted: var(--app-text-muted);
+}
+
+@layer base {
+  html {
+    background: #007200;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p {
+    margin: 0;
+  }
+}
+
+/* Ocultar barras de desplazamiento en toda la app y dentro del Shadow DOM de ion-content */
+html,
+body,
+*,
+ion-content::part(scroll) {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar,
+ion-content::part(scroll)::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@utility header-band-gradient {
+  background: linear-gradient(180deg, #007200 0%, #006100 65%, #004e00 100%);
+}
+
+@utility pt-safe-header {
+  padding-top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 16px);
+}
+
+@utility surface-card {
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid #e7eaf0;
+  box-shadow:
+    0 8px 26px -8px rgba(15, 23, 42, 0.08),
+    0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+@utility surface-pill {
+  background: #ffffff;
+  border-radius: 9999px;
+  border: 1px solid #e7eaf0;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+}
+
+@utility surface-well {
+  background: #f5f6f8;
+  border-radius: 9999px;
 }
 
 @utility pt-safe {
@@ -51,4 +126,73 @@
 
 @utility tap-transparent {
   -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes section-slide-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes section-slide-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@utility animate-slide-from-right {
+  animation: section-slide-from-right 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-slide-from-left {
+  animation: section-slide-from-left 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tab-slide-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tab-slide-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@utility animate-tab-slide-from-right {
+  animation: tab-slide-from-right 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-tab-slide-from-left {
+  animation: tab-slide-from-left 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-from-right,
+  .animate-slide-from-left,
+  .animate-tab-slide-from-right,
+  .animate-tab-slide-from-left {
+    animation: none;
+  }
 }

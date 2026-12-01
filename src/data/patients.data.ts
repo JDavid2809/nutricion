@@ -1,0 +1,48 @@
+import type { Patient } from '../types/patient';
+
+export const INITIAL_PATIENTS: Patient[] = [
+  {
+    id: 'pat-1',
+    fullName: 'Sofía Ramírez Vega',
+    age: 29,
+    goal: 'Recomposición corporal',
+    status: 'activo',
+    bmi: 22.8,
+    adherencePct: 92,
+    lastVisit: '28 Nov',
+    clinicalNotes: 'Sin intolerancias; alta respuesta a déficit moderado.',
+  },
+  {
+    id: 'pat-2',
+    fullName: 'Carlos Mendoza Cruz',
+    age: 41,
+    goal: 'Control glucémico y pérdida de grasa',
+    status: 'seguimiento',
+    bmi: 27.4,
+    adherencePct: 78,
+    lastVisit: '25 Nov',
+    clinicalNotes: 'Resistencia a la insulina leve; priorizar fibra soluble.',
+  },
+  {
+    id: 'pat-3',
+    fullName: 'Valeria Ortiz Luna',
+    age: 24,
+    goal: 'Rendimiento deportivo (10K)',
+    status: 'activo',
+    bmi: 21.1,
+    adherencePct: 95,
+    lastVisit: '29 Nov',
+    clinicalNotes: 'Carga de carbohidratos pre-entreno bien tolerada.',
+  },
+  {
+    id: 'pat-4',
+    fullName: 'Diego Herrera Salinas',
+    age: 35,
+    goal: 'Hipertrofia muscular limpia',
+    status: 'nuevo',
+    bmi: 24.3,
+    adherencePct: 84,
+    lastVisit: '30 Nov',
+    clinicalNotes: 'Expediente inicial; pendiente análisis bioquímico.',
+  },
+];
